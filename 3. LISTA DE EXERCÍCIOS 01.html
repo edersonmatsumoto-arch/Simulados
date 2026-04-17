@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulado Enem 2026 - Física</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .container {
+            background: #fff;
+            padding: 20px 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        h1, h2 {
+            color: #2c3e50;
+        }
+        .question-text {
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+        .command-text {
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+        .options {
+            list-style-type: none;
+            padding: 0;
+        }
+        .option {
+            background: #eef2f5;
+            margin-bottom: 10px;
+            padding: 12px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+            border: 1px solid #d1d8e0;
+        }
+        .option:hover {
+            background: #dbe4eb;
+        }
+        .option.disabled {
+            pointer-events: none;
+            opacity: 0.7;
+        }
+        .option.correct {
+            background: #d4edda;
+            border-color: #c3e6cb;
+            color: #155724;
+        }
+        .option.incorrect {
+            background: #f8d7da;
+            border-color: #f5c6cb;
+            color: #721c24;
+        }
+        .feedback {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 5px;
+            display: none;
+        }
+        .feedback.success {
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            color: #155724;
+        }
+        .feedback.error {
+            background: #fff3cd;
+            border: 1px solid #ffeeba;
+            color: #856404;
+        }
+        .btn-red {
+            background-color: #e74c3c;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            font-size: 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 20px;
+            display: none;
+            transition: background 0.3s;
+            width: 100%;
+        }
+        .btn-red:hover {
+            background-color: #c0392b;
+        }
+        #result-screen {
+            display: none;
+            text-align: center;
+        }
+        .score {
+            font-size: 48px;
+            font-weight: bold;
+            color: #2c3e50;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container" id="quiz-container">
+    <h2>Questão <span id="question-number">1</span> de 15</h2>
+    <div id="question-content">
+        <div class="question-text" id="text-base"></div>
+        <div class="command-text" id="command"></div>
+        <ul class="options" id="options-list"></ul>
+    </div>
+    
+    <div id="feedback-area" class="feedback"></div>
+    <button id="next-btn" class="btn-red" onclick="nextQuestion()">Próxima Questão</button>
+</div>
+
+<div class="container" id="result-screen">
+    <h2>Simulado Concluído!</h2>
+    <p>Aqui está o seu desempenho:</p>
+    <div class="score" id="final-score">0%</div>
+    <p id="score-message"></p>
+</div>
+
+<script>
+    const questions = [
+        {
+            textBase: "A Via Láctea, galáxia onde nosso sistema solar está localizado, possui um diâmetro estimado em cerca de 100.000 anos-luz. Sabe-se que a luz viaja a uma velocidade de aproximadamente 300.000 quilômetros por segundo no vácuo e que um ano tem cerca de 31,5 milhões de segundos. Um estudante decide calcular o diâmetro da Via Láctea em quilômetros para um trabalho de astronomia.",
+            command: "Qual é a ordem de grandeza, em quilômetros, do diâmetro da nossa galáxia?",
+            options: { A: "10<sup>15</sup>", B: "10<sup>16</sup>", C: "10<sup>17</sup>", D: "10<sup>18</sup>", E: "10<sup>19</sup>" },
+            answer: "D",
+            resolution: "Primeiro, calcula-se 1 ano-luz em km: d = v &middot; t = 300.000 km/s &middot; 31.500.000 s = (3 &middot; 10<sup>5</sup>) &middot; (3,15 &middot; 10<sup>7</sup>) = 9,45 &middot; 10<sup>12</sup> km. O diâmetro da galáxia é 100.000 anos-luz = 10<sup>5</sup> &middot; 9,45 &middot; 10<sup>12</sup> = 9,45 &middot; 10<sup>17</sup> km. Para a ordem de grandeza, como 9,45 > 3,16, somamos 1 ao expoente: 10<sup>17+1</sup> = 10<sup>18</sup>.",
+            justifications: {
+                A: "Incorreta. Ocorre se o aluno esquecer de multiplicar pelo número de segundos em um ano, usando apenas a potência de 10 da velocidade e do tamanho.",
+                B: "Incorreta. Erro no cálculo da potência ao multiplicar os valores base, esquecendo-se da regra de arredondamento da ordem de grandeza.",
+                C: "Incorreta. É a potência da notação científica exata (10<sup>17</sup>), esquecendo a regra de que o coeficiente 9,45 arredonda o expoente para cima.",
+                E: "Incorreta. Erro ao somar um zero a mais ou multiplicar incorretamente as potências de 10 do tempo e velocidade."
+            }
+        },
+        {
+            textBase: "O vírus SARS-CoV-2, causador da COVID-19, possui um tamanho médio que varia de 50 a 140 nanômetros (nm) de diâmetro. Para observar o comportamento desses vírus, pesquisadores utilizam microscópios eletrônicos de alta precisão, configurando os equipamentos com as medidas no formato padrão decimal. Considere um vírus com diâmetro médio de 100 nm.",
+            command: "A medida do diâmetro desse vírus, expressa em metros e em notação científica, é:",
+            options: { A: "1,0 &middot; 10<sup>-7</sup> m", B: "1,0 &middot; 10<sup>-8</sup> m", C: "1,0 &middot; 10<sup>-9</sup> m", D: "10 &middot; 10<sup>-9</sup> m", E: "0,1 &middot; 10<sup>-6</sup> m" },
+            answer: "A",
+            resolution: "O prefixo 'nano' (n) corresponde a 10<sup>-9</sup>. Assim, 100 nm = 100 &middot; 10<sup>-9</sup> m. Transformando em notação científica (onde o coeficiente deve estar entre 1 e 10): 100 = 1,0 &middot; 10<sup>2</sup>. Logo, (1,0 &middot; 10<sup>2</sup>) &middot; 10<sup>-9</sup> = 1,0 &middot; 10<sup>-7</sup> m.",
+            justifications: {
+                B: "Incorreta. Erro comum de considerar que 100 nm tira apenas um zero da potência de -9.",
+                C: "Incorreta. Corresponde ao valor de 1 nanômetro (10<sup>-9</sup>), não levando em conta o multiplicador 100.",
+                D: "Incorreta. Embora represente o mesmo valor matemático, a notação científica exige que o coeficiente 'a' seja 1 &le; a < 10. Aqui o coeficiente é 10.",
+                E: "Incorreta. Também não está em notação científica correta, pois o coeficiente é menor que 1."
+            }
+        },
+        {
+            textBase: "O corpo humano de um adulto contém aproximadamente 5 litros de sangue. Sabe-se que em cada mililitro (mL) de sangue há cerca de 5 milhões de glóbulos vermelhos (hemácias), células responsáveis pelo transporte de oxigênio. Em exames de sangue detalhados, o hematologista frequentemente lida com essas grandezas absolutas.",
+            command: "Qual é a ordem de grandeza do número total de glóbulos vermelhos no corpo de um adulto?",
+            options: { A: "10<sup>10</sup>", B: "10<sup>11</sup>", C: "10<sup>12</sup>", D: "10<sup>13</sup>", E: "10<sup>14</sup>" },
+            answer: "A",
+            resolution: "Convertendo litros para mL: 5 L = 5.000 mL = 5 &middot; 10<sup>3</sup> mL. O número de hemácias por mL é 5 milhões = 5 &middot; 10<sup>6</sup>. O total é (5 &middot; 10<sup>3</sup>) &middot; (5 &middot; 10<sup>6</sup>) = 25 &middot; 10<sup>9</sup>. Em notação científica: 2,5 &middot; 10<sup>10</sup>. Como 2,5 é menor que 3,16, a ordem de grandeza se mantém no expoente: 10<sup>10</sup>.",
+            justifications: {
+                B: "Incorreta. Erro ao somar 1 ao expoente julgando que o coeficiente 25 sobe duas casas de grandeza diretamente.",
+                C: "Incorreta. Considera que 5 litros são 500 mL ou erro de potência.",
+                D: "Incorreta. Confundir litros com metros cúbicos (1 m³ = 10<sup>6</sup> mL).",
+                E: "Incorreta. Multiplicação equivocada dos expoentes em vez de somá-los na base 10."
+            }
+        },
+        {
+            textBase: "A Estação Espacial Internacional (ISS) orbita a Terra a uma altitude média de 400 km. Devido à sua velocidade, os astronautas a bordo observam 16 nasceres e pores do Sol por dia. A massa da ISS é de cerca de 420.000 kg. Um estudante deseja expressar a massa da estação utilizando notação científica.",
+            command: "A representação correta da massa da ISS, em notação científica, é:",
+            options: { A: "42 &middot; 10<sup>4</sup> kg", B: "4,2 &middot; 10<sup>5</sup> kg", C: "0,42 &middot; 10<sup>6</sup> kg", D: "4,2 &middot; 10<sup>-5</sup> kg", E: "4,2 &middot; 10<sup>6</sup> kg" },
+            answer: "B",
+            resolution: "Para escrever 420.000 em notação científica, move-se a vírgula 5 casas para a esquerda, até ficar entre o 4 e o 2 (criando um coeficiente entre 1 e 10). O expoente será positivo e igual ao número de casas movidas. Logo, 4,2 &middot; 10<sup>5</sup> kg.",
+            justifications: {
+                A: "Incorreta. Coeficiente maior que 10, violando a regra da notação científica padrão.",
+                C: "Incorreta. Coeficiente menor que 1, também violando a regra da notação padrão.",
+                D: "Incorreta. O expoente negativo indicaria um número muito pequeno (0,000042 kg), não um número grande.",
+                E: "Incorreta. Erro na contagem de casas decimais (contou 6 em vez de 5)."
+            }
+        },
+        {
+            textBase: "Estudos geológicos apontam que as placas tectônicas se movem a uma velocidade de cerca de 5 cm por ano. Para entender os impactos desse movimento ao longo das eras geológicas, os cientistas precisam realizar estimativas a longo prazo.",
+            command: "Qual a ordem de grandeza do tempo, em anos, necessário para que uma placa tectônica se desloque 1 quilômetro?",
+            options: { A: "10<sup>3</sup>", B: "10<sup>4</sup>", C: "10<sup>5</sup>", D: "10<sup>6</sup>", E: "10<sup>7</sup>" },
+            answer: "B",
+            resolution: "Converte-se 1 km para cm: 1 km = 100.000 cm = 10<sup>5</sup> cm. A velocidade é 5 cm/ano. O tempo é t = &Delta;S / v = 10<sup>5</sup> / 5 = (10 &middot; 10<sup>4</sup>) / 5 = 2 &middot; 10<sup>4</sup> anos. Como o coeficiente 2 é menor que 3,16, a ordem de grandeza se mantém: 10<sup>4</sup>.",
+            justifications: {
+                A: "Incorreta. Esquecimento de converter a unidade de metros para centímetros, dividindo apenas 1000 por 5.",
+                C: "Incorreta. Erro ao arredondar a ordem de grandeza ou ao adotar a distância diretamente como 10<sup>5</sup> sem dividir por 5.",
+                D: "Incorreta. Erro na conversão de km para cm (adotando 10<sup>6</sup>).",
+                E: "Incorreta. Erro ao multiplicar a distância pela velocidade em vez de dividir."
+            }
+        },
+        {
+            textBase: "A leitura das especificações técnicas de um eletrodoméstico revelou os seguintes dados operacionais: tensão elétrica de 220 V, corrente nominal de 5 A, consumo de energia de 1.100 W e massa de 12 kg. O manual informa que todos os parâmetros podem ser reduzidos às sete grandezas de base do Sistema Internacional (SI).",
+            command: "Dentre as unidades apresentadas ou citadas abaixo, qual é a única considerada unidade de base (fundamental) no SI?",
+            options: { A: "Volt (V)", B: "Ampere (A)", C: "Watt (W)", D: "Newton (N)", E: "Joule (J)" },
+            answer: "B",
+            resolution: "O Sistema Internacional possui 7 grandezas fundamentais: metro, quilograma, segundo, ampere (corrente elétrica), kelvin, mol e candela. Portanto, o Ampere é a unidade fundamental.",
+            justifications: {
+                A: "Incorreta. Volt é unidade derivada (tensão/potencial).",
+                C: "Incorreta. Watt é unidade derivada (potência).",
+                D: "Incorreta. Newton é unidade derivada (força).",
+                E: "Incorreta. Joule é unidade derivada (energia)."
+            }
+        },
+        {
+            textBase: "Em um laboratório, um pesquisador está medindo a energia liberada em uma reação química. O medidor acusa a liberação de 4.500 Joules de energia térmica. Para um relatório, ele precisa expressar essa unidade de energia (Joule) em termos estritos das unidades de base do Sistema Internacional (SI).",
+            command: "Como o Joule (J) é corretamente expresso em termos das unidades fundamentais do SI?",
+            options: { A: "kg &middot; m / s", B: "kg &middot; m<sup>2</sup> / s", C: "kg &middot; m<sup>2</sup> / s<sup>2</sup>", D: "kg<sup>2</sup> &middot; m / s<sup>2</sup>", E: "kg &middot; m / s<sup>2</sup>" },
+            answer: "C",
+            resolution: "O Joule é unidade de energia/trabalho (W = F &middot; d). A unidade de Força é o Newton (N = kg &middot; m/s<sup>2</sup>). Multiplicando pelo deslocamento em metros (m): Joule = (kg &middot; m/s<sup>2</sup>) &middot; m = kg &middot; m<sup>2</sup> / s<sup>2</sup>.",
+            justifications: {
+                A: "Incorreta. Esta é a unidade de quantidade de movimento.",
+                B: "Incorreta. Esta é a unidade de momento angular.",
+                D: "Incorreta. Mistura incorreta dos expoentes.",
+                E: "Incorreta. Esta é a decomposição do Newton (Força), não de energia."
+            }
+        },
+        {
+            textBase: "O Brasil utiliza radares de velocidade nas rodovias para multar motoristas que excedem o limite estabelecido. Uma placa indica o limite de 108 km/h. Contudo, os cálculos de cinemática e dinâmica em perícias de acidentes são feitos no Sistema Internacional.",
+            command: "Qual é a velocidade limite registrada por essa placa, expressa no SI?",
+            options: { A: "20 m/s", B: "30 m/s", C: "40 m/s", D: "108 m/s", E: "300 m/s" },
+            answer: "B",
+            resolution: "No SI, a unidade de velocidade é metros por segundo (m/s). Para converter de km/h para m/s, divide-se o valor por 3,6. Logo, 108 / 3,6 = 30 m/s.",
+            justifications: {
+                A: "Incorreta. Resulta de um erro de cálculo na divisão.",
+                C: "Incorreta. Resulta de erro aritmético.",
+                D: "Incorreta. Ocorre quando o aluno mantém o número e apenas troca a unidade.",
+                E: "Incorreta. Erro ao tentar aplicar regra de três errada."
+            }
+        },
+        {
+            textBase: "Em meteorologia, a pressão atmosférica é frequentemente informada nos telejornais usando a unidade hectopascal (hPa). Sabe-se que a unidade fundamental de pressão no SI é o Pascal (Pa), que equivale a 1 Newton por metro quadrado (N/m<sup>2</sup>).",
+            command: "O prefixo 'hecto' no SI corresponde a qual fator multiplicativo?",
+            options: { A: "10<sup>-2</sup>", B: "10<sup>-1</sup>", C: "10<sup>1</sup>", D: "10<sup>2</sup>", E: "10<sup>3</sup>" },
+            answer: "D",
+            resolution: "No SI, o prefixo 'hecto' (h) significa um fator multiplicativo de 100, ou seja, 10<sup>2</sup>. Portanto, 1 hPa = 100 Pa.",
+            justifications: {
+                A: "Incorreta. Refere-se ao prefixo 'centi' (c).",
+                B: "Incorreta. Refere-se ao prefixo 'deci' (d).",
+                C: "Incorreta. Refere-se ao prefixo 'deca' (da).",
+                E: "Incorreta. Refere-se ao prefixo 'quilo' (k)."
+            }
+        },
+        {
+            textBase: "Durante uma aula prática no laboratório de termologia, os alunos utilizam termômetros de mercúrio graduados em graus Celsius (°C). A professora solicita que todos os relatórios finais apresentem os dados nas unidades padrão exigidas pelas normas internacionais (SI).",
+            command: "Para cumprir a exigência da professora, a temperatura deve ser expressa em:",
+            options: { A: "Fahrenheit", B: "Rankine", C: "Kelvin", D: "Celsius", E: "Joule" },
+            answer: "C",
+            resolution: "A unidade de base do Sistema Internacional (SI) para a grandeza temperatura termodinâmica é o Kelvin (K).",
+            justifications: {
+                A: "Incorreta. Sistema imperial americano.",
+                B: "Incorreta. Escala absoluta atrelada ao Fahrenheit.",
+                D: "Incorreta. Celsius é aceita para uso com o SI, mas a unidade de base é o Kelvin.",
+                E: "Incorreta. Joule é unidade de energia/calor."
+            }
+        },
+        {
+            textBase: "A densidade do ouro puro é de 19,3 g/cm<sup>3</sup>. Na física clássica, exige-se que a densidade em cálculos dinâmicos esteja nas unidades do SI.",
+            command: "Ao converter essa densidade para o Sistema Internacional e expressá-la em notação científica, obtém-se:",
+            options: { A: "1,93 &middot; 10<sup>3</sup> kg/m<sup>3</sup>", B: "1,93 &middot; 10<sup>4</sup> kg/m<sup>3</sup>", C: "1,93 &middot; 10<sup>2</sup> kg/m<sup>3</sup>", D: "19,3 &middot; 10<sup>3</sup> kg/m<sup>3</sup>", E: "1,93 &middot; 10<sup>-4</sup> kg/m<sup>3</sup>" },
+            answer: "B",
+            resolution: "A conversão de g/cm<sup>3</sup> para kg/m<sup>3</sup> é feita multiplicando por 1.000. Logo, 19,3 g/cm<sup>3</sup> = 19.300 kg/m<sup>3</sup>. Em notação científica, 1,93 &middot; 10<sup>4</sup> kg/m<sup>3</sup>.",
+            justifications: {
+                A: "Incorreta. Multiplicou por 10<sup>3</sup> mas esqueceu de ajustar a casa decimal no expoente.",
+                C: "Incorreta. Erro no fator de conversão.",
+                D: "Incorreta. Valor correto, mas não obedece à regra da notação científica (coeficiente menor que 10).",
+                E: "Incorreta. Uso de expoente negativo, erro gravíssimo dividindo em vez de multiplicar."
+            }
+        },
+        {
+            textBase: "O Sol libera energia a uma potência de aproximadamente 3,8 &middot; 10<sup>26</sup> Watts. O Watt é a unidade de potência no SI e equivale a Joules por segundo (J/s).",
+            command: "Qual é a ordem de grandeza da energia, no SI, liberada pelo Sol no intervalo de uma hora?",
+            options: { A: "10<sup>26</sup>", B: "10<sup>28</sup>", C: "10<sup>29</sup>", D: "10<sup>30</sup>", E: "10<sup>32</sup>" },
+            answer: "D",
+            resolution: "Energia = Potência &middot; Tempo. Em 1 hora, há 3.600 s. Energia = (3,8 &middot; 10<sup>26</sup>) &middot; (3,6 &middot; 10<sup>3</sup>) = 13,68 &middot; 10<sup>29</sup> J = 1,368 &middot; 10<sup>30</sup> J. Como 1,368 < 3,16, a ordem de grandeza é 10<sup>30</sup>.",
+            justifications: {
+                A: "Incorreta. Ordem de grandeza apenas da potência, ignorou o tempo.",
+                B: "Incorreta. Erro na conversão do tempo.",
+                C: "Incorreta. Esqueceu de adequar para notação científica, pegando o expoente 29 direto.",
+                E: "Incorreta. Erro ao somar expoentes incorretamente."
+            }
+        },
+        {
+            textBase: "O volume de uma gota de água comum é aproximadamente 0,05 mL. A densidade da água é de 1,0 g/cm<sup>3</sup>.",
+            command: "Se essa gota for expressa em sua massa padrão no Sistema Internacional, qual será o seu valor em notação científica?",
+            options: { A: "5,0 &middot; 10<sup>-2</sup> kg", B: "5,0 &middot; 10<sup>-4</sup> kg", C: "5,0 &middot; 10<sup>-5</sup> kg", D: "50 &middot; 10<sup>-6</sup> kg", E: "0,5 &middot; 10<sup>-5</sup> kg" },
+            answer: "C",
+            resolution: "1 mL = 1 cm<sup>3</sup>, logo o volume é 0,05 cm<sup>3</sup>. Com densidade 1 g/cm<sup>3</sup>, a massa é 0,05 g. No SI (kg), 0,05 g = 0,05 &middot; 10<sup>-3</sup> kg. Ajustando para notação científica: 5,0 &middot; 10<sup>-5</sup> kg.",
+            justifications: {
+                A: "Incorreta. Calculou em gramas achando que grama é a base do SI.",
+                B: "Incorreta. Erro no posicionamento da vírgula.",
+                D: "Incorreta. Coeficiente 50 está fora do padrão (1 &le; a < 10).",
+                E: "Incorreta. Coeficiente 0,5 está fora do padrão."
+            }
+        },
+        {
+            textBase: "Um acelerador de partículas lida com elétrons cuja carga elementar é e = 1,6 &middot; 10<sup>-19</sup> C. Se um capacitor acumula carga de 3,2 mC (miliCoulombs)...",
+            command: "Qual é a ordem de grandeza do número de elétrons armazenados, lembrando que a unidade Coulomb (C) e seus prefixos derivam do SI?",
+            options: { A: "10<sup>14</sup>", B: "10<sup>15</sup>", C: "10<sup>16</sup>", D: "10<sup>17</sup>", E: "10<sup>19</sup>" },
+            answer: "C",
+            resolution: "Q = 3,2 mC = 3,2 &middot; 10<sup>-3</sup> C. n = Q / e = (3,2 &middot; 10<sup>-3</sup>) / (1,6 &middot; 10<sup>-19</sup>). Dividindo os coeficientes: 2,0. Subtraindo expoentes: -3 - (-19) = 16. Logo, n = 2,0 &middot; 10<sup>16</sup>. Ordem de grandeza é 10<sup>16</sup>.",
+            justifications: {
+                A: "Incorreta. Ocorre se confundir o prefixo mili com micro (10<sup>-6</sup>).",
+                B: "Incorreta. Erro na subtração dos expoentes.",
+                D: "Incorreta. Avaliou mal a ordem de grandeza e somou 1 ao expoente sem necessidade.",
+                E: "Incorreta. É a ordem de grandeza do inverso da carga elementar."
+            }
+        },
+        {
+            textBase: "A pressão atmosférica padrão exerce força de 10<sup>5</sup> Pa. Um engenheiro projeta uma fundação que resiste a 50 MPa (MegaPascais).",
+            command: "Expressando a resistência projetada nas unidades fundamentais do SI (kg, m, s) e em notação científica, qual a opção correta?",
+            options: { A: "5,0 &middot; 10<sup>7</sup> kg/(m&middot;s<sup>2</sup>)", B: "5,0 &middot; 10<sup>6</sup> kg/(m&middot;s<sup>2</sup>)", C: "50 &middot; 10<sup>6</sup> kg&middot;m/s<sup>2</sup>", D: "5,0 &middot; 10<sup>7</sup> kg&middot;m/s<sup>2</sup>", E: "5,0 &middot; 10<sup>5</sup> kg/(m<sup>2</sup>&middot;s<sup>2</sup>)" },
+            answer: "A",
+            resolution: "50 MPa = 50 &middot; 10<sup>6</sup> Pa = 5,0 &middot; 10<sup>7</sup> Pa. Pa = N/m<sup>2</sup> e N = kg&middot;m/s<sup>2</sup>. Dividindo N por m<sup>2</sup>, temos kg/(m&middot;s<sup>2</sup>). Portanto, 5,0 &middot; 10<sup>7</sup> kg/(m&middot;s<sup>2</sup>).",
+            justifications: {
+                B: "Incorreta. Erro ao converter para notação científica, não aumentando o expoente.",
+                C: "Incorreta. Não está em notação científica e usa a unidade de Força.",
+                D: "Incorreta. Unidade expressa Força, ignorando a divisão por área.",
+                E: "Incorreta. Unidades e multiplicador de conversão errados."
+            }
+        }
+    ];
+
+    let currentQuestion = 0;
+    let score = 0;
+    let hasAnswered = false;
+
+    const questionNumberEl = document.getElementById('question-number');
+    const textBaseEl = document.getElementById('text-base');
+    const commandEl = document.getElementById('command');
+    const optionsListEl = document.getElementById('options-list');
+    const feedbackArea = document.getElementById('feedback-area');
+    const nextBtn = document.getElementById('next-btn');
+
+    function loadQuestion() {
+        hasAnswered = false;
+        feedbackArea.style.display = 'none';
+        nextBtn.style.display = 'none';
+        optionsListEl.innerHTML = '';
+        
+        const q = questions[currentQuestion];
+        questionNumberEl.textContent = currentQuestion + 1;
+        textBaseEl.innerHTML = q.textBase;
+        commandEl.innerHTML = q.command;
+
+        for (const [key, value] of Object.entries(q.options)) {
+            const li = document.createElement('li');
+            li.className = 'option';
+            li.innerHTML = `<strong>${key})</strong> ${value}`;
+            li.onclick = () => selectOption(key, li);
+            optionsListEl.appendChild(li);
+        }
+
+        if (currentQuestion === questions.length - 1) {
+            nextBtn.textContent = "Finalizar Simulado";
+        }
+    }
+
+    function selectOption(selectedKey, element) {
+        if (hasAnswered) return;
+        hasAnswered = true;
+
+        const q = questions[currentQuestion];
+        const isCorrect = selectedKey === q.answer;
+
+        const allOptions = document.querySelectorAll('.option');
+        allOptions.forEach(opt => opt.classList.add('disabled'));
+
+        if (isCorrect) {
+            score++;
+            element.classList.add('correct');
+            feedbackArea.className = 'feedback success';
+            feedbackArea.innerHTML = `<strong>🎉 Parabéns! Você acertou.</strong><br><br><strong>Resolução Comentada:</strong> ${q.resolution}`;
+        } else {
+            element.classList.add('incorrect');
+            
+            allOptions.forEach(opt => {
+                if (opt.innerHTML.includes(`<strong>${q.answer})</strong>`)) {
+                    opt.classList.add('correct');
+                }
+            });
+
+            feedbackArea.className = 'feedback error';
+            feedbackArea.innerHTML = `<strong>❌ Resposta Incorreta.</strong><br><br><strong>Justificativa do seu erro:</strong> ${q.justifications[selectedKey]}<br><br><strong>Resolução Comentada da Correta:</strong> ${q.resolution}`;
+        }
+
+        feedbackArea.style.display = 'block';
+        nextBtn.style.display = 'block';
+    }
+
+    function nextQuestion() {
+        if (currentQuestion < questions.length - 1) {
+            currentQuestion++;
+            loadQuestion();
+        } else {
+            showResult();
+        }
+    }
+
+    function showResult() {
+        document.getElementById('quiz-container').style.display = 'none';
+        const resultScreen = document.getElementById('result-screen');
+        const finalScoreEl = document.getElementById('final-score');
+        const scoreMessageEl = document.getElementById('score-message');
+        
+        resultScreen.style.display = 'block';
+        
+        const percentage = Math.round((score / questions.length) * 100);
+        finalScoreEl.textContent = `${percentage}% de Acertos`;
+        
+        if (percentage >= 80) {
+            scoreMessageEl.textContent = "Excelente trabalho! Você está mandando muito bem.";
+        } else if (percentage >= 50) {
+            scoreMessageEl.textContent = "Bom trabalho! Continue revisando os conceitos para garantir uma nota ainda maior.";
+        } else {
+            scoreMessageEl.textContent = "Não desanime! Revise os conteúdos de Notação Científica e SI e tente novamente.";
+        }
+    }
+
+    window.onload = loadQuestion;
+</script>
+
+</body>
+</html>
